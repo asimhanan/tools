@@ -1,0 +1,351 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 360px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.app {
+    padding: 16px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.header h1 {
+    font-size: 22px;
+    color: #2563eb;
+}
+
+.header p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#themeBtn {
+    background: #e2e8f0;
+    color: #1e293b;
+    font-size: 18px;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 16px;
+}
+
+.tab {
+    padding: 9px 5px;
+    font-size: 12px;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.tab.active {
+    background: #2563eb;
+    color: white;
+}
+
+.panel {
+    display: none;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 240px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.panel.active {
+    display: block;
+}
+
+.panel h2 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+textarea,
+input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+    color: #1e293b;
+}
+
+textarea:focus,
+input:focus {
+    border-color: #2563eb;
+}
+
+textarea {
+    min-height: 170px;
+    resize: vertical;
+}
+
+.status {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.taskInput {
+    display: flex;
+    gap: 8px;
+}
+
+.taskInput button {
+    min-width: 40px;
+    font-size: 18px;
+}
+
+ul {
+    list-style: none;
+    margin-top: 12px;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.taskText {
+    flex: 1;
+}
+
+.done {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.deleteBtn {
+    background: #ef4444;
+    padding: 6px 9px;
+}
+
+#savePageBtn,
+#calculateBtn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+#calcResult {
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* DARK MODE */
+
+body.dark {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark .panel {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+body.dark li {
+    background: #334155;
+    color: #f8fafc;
+}
+
+body.dark input,
+body.dark textarea {
+    background: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark .tab {
+    background: #334155;
+    color: white;
+}
+
+body.dark .tab.active {
+    background: #2563eb;
+}
+
+body.dark #themeBtn {
+    background: #334155;
+    color: white;
+}
+
+body.dark .header p,
+body.dark footer,
+body.dark .status {
+    color: #cbd5e1;
+}
+#searchSaved {
+    margin-bottom: 10px;
+}
+
+#savedList a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+#savedList a:hover {
+    text-decoration: underline;
+}
+
+body.dark #savedList a {
+    color: #93c5fd;
+}
+/* MULTIPLE NOTES */
+
+.notesToolbar {
+    margin-bottom: 10px;
+}
+
+.notesToolbar button {
+    width: 100%;
+}
+
+#noteTitle {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+#noteInput {
+    min-height: 120px;
+}
+
+.notesActions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.notesActions button {
+    flex: 1;
+}
+
+.notesListHeading {
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+#notesList li {
+    cursor: pointer;
+}
+
+#notesList li:hover {
+    border: 1px solid #2563eb;
+}
+
+.noteItemText {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.noteItemText small {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+body.dark #notesList li {
+    background: #334155;
+}
+
+body.dark #notesList li:hover {
+    border-color: #60a5fa;
+}
+
+body.dark #notesList .noteItemText small {
+    color: #cbd5e1;
+}
+/* NOTES EXPORT BUTTONS */
+
+.exportAllBtn {
+    width: 100%;
+    margin-top: 8px;
+    background: #16a34a;
+}
+
+body.dark .exportAllBtn {
+    background: #15803d;
+}
+/* TASK DEADLINE */
+
+#taskDeadline {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+/* TASK CONTENT AND DEADLINE */
+
+.taskContent {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.taskDeadlineText {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.overdue {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.dueToday {
+    color: #ea580c;
+    font-weight: bold;
+}

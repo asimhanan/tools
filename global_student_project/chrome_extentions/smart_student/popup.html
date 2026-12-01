@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <header class="header">
+            <div>
+                <h1>Smart Student</h1>
+                <p>Your study companion</p>
+            </div>
+
+            <button id="themeBtn">🌙</button>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="notes">Notes</button>
+            <button class="tab" data-tab="tasks">Tasks</button>
+            <button class="tab" data-tab="saved">Saved</button>
+            <button class="tab" data-tab="calc">Calculator</button>
+        </nav>
+
+        <main>
+
+           <section id="notes" class="panel active">
+
+    <h2>My Notes</h2>
+
+    <div class="notesToolbar">
+        <button id="newNoteBtn">+ New Note</button>
+    </div>
+
+    <input
+        type="text"
+        id="noteTitle"
+        placeholder="Note title..."
+    >
+
+    <textarea
+        id="noteInput"
+        placeholder="Write your notes here..."
+    ></textarea>
+
+    <div class="notesActions">
+    <button id="saveNoteBtn">Save Note</button>
+
+    <button id="exportNoteBtn">
+        Export Selected
+    </button>
+
+    <button id="deleteNoteBtn" class="deleteBtn">
+        Delete
+    </button>
+</div>
+
+<button id="exportAllNotesBtn" class="exportAllBtn">
+    Download All Notes
+</button>
+
+    <p id="noteStatus" class="status">
+        Create or select a note.
+    </p>
+
+    <h3 class="notesListHeading">Saved Notes</h3>
+
+    <ul id="notesList"></ul>
+
+</section>
+
+            <section id="tasks" class="panel">
+                <h2>My Tasks</h2>
+
+                <div class="taskInput">
+                    <input id="taskInput"
+                        placeholder="Add a task...">
+                    <input type="date" id="taskDeadline">
+
+                    <button id="addTaskBtn">+</button>
+                </div>
+
+                <ul id="taskList"></ul>
+            </section>
+
+<section id="saved" class="panel">
+    <h2>Saved Webpages</h2>
+
+    <input
+        type="text"
+        id="searchSaved"
+        placeholder="Search saved webpages..."
+    >
+
+    <button id="savePageBtn">
+        + Save Current Page
+    </button>
+
+    <ul id="savedList"></ul>
+</section>
+
+            <section id="calc" class="panel">
+                <h2>Quick Calculator</h2>
+
+                <input id="calcInput"
+                    placeholder="Example: 25 * 4">
+
+                <button id="calculateBtn">Calculate</button>
+
+                <p id="calcResult">Result: --</p>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Made for smarter learning 🎓</p>
+        </footer>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
